@@ -57,7 +57,7 @@ h1{font-size:clamp(36px,5.2vw,72px);max-width:11em}
 </style>
 <header id="nav">
   <a class="marca" href="#topo" aria-label="Jubá, voltar ao topo"><svg><use href="#marca"/></svg></a>
-  <a href="#cremarie">Trabalhos</a><a href="#videos">Vídeos</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a>
+  <a href="#cremarie">Trabalhos</a><a href="#menue">Menuê</a><a href="#videos">Vídeos</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a>
   <a class="bt" href="#contato">Pedir prévia</a>
 </header>
 <main>
@@ -118,6 +118,35 @@ h1{font-size:clamp(36px,5.2vw,72px);max-width:11em}
     <div class="quadro">
       <div class="tela"><img src="img/e-pc.webp" width="1500" height="938" alt="Site da Esmalte &amp; Arte no computador, com cetim rosado e a foto de unhas cor de vinho"></div>
       <div class="cel"><div><img src="img/e-cel.webp" alt="O mesmo site no celular"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#menue .conta{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 64px;align-items:end}#menue .conta p{font-size:19px}
+#menue .par{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,7vw,104px);align-items:center;margin-top:clamp(40px,5vw,68px)}
+.dupla{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2.4vw,34px)}.dupla figure{margin:0;flex:0 1 296px}.dupla figure:last-child{margin-top:clamp(28px,6vw,84px)}
+.dupla .cel{width:100%;border-radius:clamp(24px,3.6vw,42px);padding:clamp(5px,.7vw,8px)}.dupla .cel>div{border-radius:clamp(19px,3vw,35px)}
+.dupla figcaption{font-weight:600;padding-bottom:14px;text-align:center}
+.testa{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:clamp(34px,4vw,54px)}.testa .bt{background:var(--noite);color:var(--creme)}.testa .bt:hover{background:var(--azul)}.testa p{flex:1 1 300px;max-width:40em}
+#menue .filme{margin:0;width:min(100%,340px);justify-self:center}#menue .filme figcaption{padding-top:14px}#menue .filme b{display:block;font-size:21px;font-weight:600;line-height:1.25}
+@media(max-width:820px){#menue .conta,#menue .par{grid-template-columns:1fr}}
+</style>
+<section id="menue" class="claro">
+  <div class="dentro">
+    <div class="conta">
+      <h2>Menuê: o nosso cardápio digital</h2>
+      <p>Cada loja ganha um link com o nome, as cores e os pratos dela. O cliente pede por ali, o pedido aparece no painel do dono e a comanda sai pronta pra cozinha.</p>
+    </div>
+    <div class="par">
+      <div>
+        <div class="dupla">
+          <figure><figcaption>O cliente pede</figcaption><div class="cel"><div><img src="img/m-cliente.webp" width="640" height="1385" alt="Cardápio da Faveral Temakeria no Menuê, com promoções e temakis"></div></div></figure>
+          <figure><figcaption>O dono recebe</figcaption><div class="cel"><div><img src="img/m-dono.webp" width="640" height="1385" alt="Painel do dono com um pedido novo, botão de comanda e de aceitar"></div></div></figure>
+        </div>
+        <div class="testa"><a class="bt" href="menue/">Fazer um pedido de teste</a><p>Prévia montada com o cardápio da Faveral Temakeria, de Dourado. É só demonstração: nenhum pedido chega na loja.</p></div>
+      </div>
+      <figure class="filme"><button class="play" data-v="menue" aria-label="Assistir: como funciona o Menuê"><img src="img/v-menue.webp" alt="" width="540" height="960"><i></i></button><figcaption><b>Como funciona o Menuê</b>Do link da loja até a comanda, em um minuto e meio.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -236,13 +265,13 @@ const videos = [
   ['leao', 'O rugido', 'Abertura em 3D da nossa marca.'],
 ];
 $('fila').innerHTML = videos.map(([v, t, d]) => `<figure><button class="play" data-v="${v}" aria-label="Assistir: ${t}"><img src="img/v-${v}.webp" alt="" width="540" height="960" loading="lazy"><i></i></button><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
-$('fila').addEventListener('click', e => {
-  const b = e.target.closest('.play'); if (!b) return;
-  document.querySelectorAll('#fila video').forEach(v => v.pause());
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play'); if (!b) return;
+  document.querySelectorAll('.play video').forEach(v => v.pause());
   const d = document.createElement('div'); d.className = 'play';
   const v = document.createElement('video');
   Object.assign(v, { src: `video/${b.dataset.v}.mp4`, poster: `img/v-${b.dataset.v}.webp`, controls: true, playsInline: true });
-  v.addEventListener('play', () => document.querySelectorAll('#fila video').forEach(o => o !== v && o.pause()));
+  v.addEventListener('play', () => document.querySelectorAll('.play video').forEach(o => o !== v && o.pause()));
   d.append(v); b.replaceWith(d); v.play().catch(() => {}); v.focus();
 });
 
